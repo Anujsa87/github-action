@@ -1,31 +1,17 @@
-name: CI Pipeline
+name: Hello World Workflow
 
 on:
   push:
     branches:
-      - main  # Ya koi aur branch jahan aapko action trigger karna ho
-  pull_request:
-    branches:
-      - main
+      - main  # Yeh trigger hoga jab aap main branch pe push karenge
 
 jobs:
-  build:
-    runs-on: ubuntu-latest  # Ubuntu machine pe run hoga
+  hello-world:
+    runs-on: ubuntu-latest  # Yeh job Ubuntu virtual machine pe chalega
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v2  # Code ko checkout karta hai
+      - name: Checkout code
+        uses: actions/checkout@v2  # GitHub Action to checkout the code from the repo
 
-      - name: Set up Node.js (for example)
-        uses: actions/setup-node@v3
-        with:
-          node-version: '14'  # Aap apni project ki requirement ke hisaab se version set kar sakte hain
-
-      - name: Install Dependencies
-        run: npm install  # Agar Node.js project hai to npm install run karega
-
-      - name: Run Tests
-        run: npm test  # Agar aapke project mein tests hain to yeh run karega
-
-      - name: Build Project
-        run: npm run build  # Agar build step hai to yeh run hoga
+      - name: Print Hello World
+        run: echo "Hello, World from GitHub Actions!"  # Yeh command terminal pe print karega
